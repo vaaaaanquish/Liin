@@ -1,8 +1,6 @@
 # Liin
 
 A Lean library that plays sound on macOS using nothing but Lean. 
-It generates a 440 Hz sine wave in Lean and plays it for one second through Audio Queue Services.
-
 Everything, including the connection to the OS, is written in `.lean` files.
 
 ```sh
@@ -32,7 +30,6 @@ def main : IO Unit := do
 | `Liin.playWith : PlayOptions → ByteArray → IO (Except PlayError PlayStats)` | The same, returning failures and timings. |
 | `Liin.PCM.encode : FloatArray → ByteArray` | Encodes samples in `[-1, 1]` as s16le, for sounds synthesized in Lean |
 
-
 ## Example: jingle bells
 
 ```sh
@@ -41,14 +38,7 @@ lake exe jingle
 
 [Examples/Jingle.lean](Examples/Jingle.lean) plays about 11 seconds of sleigh bells.
 
-To hear it without building, listen to [Examples/jingle.mp3](Examples/jingle.mp3). It was made like this:
-
-```sh
-lake exe jingle --wav jingle.wav
-ffmpeg -i jingle.wav -c:a libmp3lame -q:a 0 -id3v2_version 3 \
-  -metadata title="Jingle Bells (Liin)" -metadata artist="Liin" \
-  -metadata comment="Synthesized in Lean" Examples/jingle.mp3
-```
+To hear it without building, listen to [Examples/jingle.mp3](Examples/jingle.mp3). 
 
 ## Linting and formatting
 
